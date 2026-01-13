@@ -220,6 +220,108 @@
             box-shadow: 0 3px 0 #4a3575, 0 5px 10px rgba(0,0,0,0.3);
         }
 
+        /* ===== MOBILE CONTROLS ===== */
+        .mobile-controls {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 50;
+        }
+
+        .mobile-controls.hidden {
+            display: none;
+        }
+
+        .touch-area {
+            position: absolute;
+            top: 0;
+            width: 50%;
+            height: 100%;
+            pointer-events: all;
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+
+        .touch-area:active {
+            opacity: 0.1;
+            background: white;
+        }
+
+        .touch-area-left {
+            left: 0;
+        }
+
+        .touch-area-right {
+            right: 0;
+        }
+
+        .mobile-powerup-btn {
+            position: absolute;
+            bottom: 120px;
+            width: 140px;
+            height: 70px;
+            pointer-events: all;
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            border: 4px solid white;
+            border-radius: 15px;
+            color: white;
+            font-family: 'Arial Black', sans-serif;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 6px 0 #CC8800, 0 10px 20px rgba(255,215,0,0.5);
+            transition: all 0.15s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 60;
+        }
+
+        /* P1 powerup buttons - left side, stacked vertically */
+        .mobile-powerup-p1-1 {
+            left: 10px;
+            bottom: 160px;
+        }
+
+        .mobile-powerup-p1-2 {
+            left: 10px;
+            bottom: 80px;
+        }
+
+        /* P2 powerup buttons - right side, stacked vertically */
+        .mobile-powerup-p2-1 {
+            right: 10px;
+            bottom: 160px;
+        }
+
+        .mobile-powerup-p2-2 {
+            right: 10px;
+            bottom: 80px;
+        }
+
+        .mobile-powerup-btn.hidden {
+            display: none;
+        }
+
+        .mobile-powerup-btn:active {
+            transform: translateY(3px);
+            box-shadow: 0 3px 0 #CC8800, 0 5px 10px rgba(255,215,0,0.5);
+        }
+
+        .mobile-powerup-btn .powerup-icon {
+            font-size: 28px;
+            line-height: 1;
+        }
+
+        .mobile-powerup-btn .powerup-text {
+            font-size: 12px;
+            margin-top: 4px;
+            text-shadow: 0 2px 0 rgba(0,0,0,0.3);
+        }
+
         /* ===== TIMING BAR ===== */
         .timing-bar-container {
             position: absolute;
@@ -363,6 +465,214 @@
         .skin-button.selected:active {
             box-shadow: 0 2px 0 #CC8400, 0 4px 10px rgba(255, 215, 0, 0.4);
         }
+
+        /* ===== MOBILE RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            /* Canvas container - fixed aspect ratio */
+            #gameContainer {
+                max-width: 100vw;
+                max-height: 56.25vw; /* 16:9 aspect ratio */
+            }
+
+            canvas {
+                max-width: 100%;
+                max-height: 100%;
+            }
+
+            /* Menu buttons - smaller and better spacing */
+            button {
+                font-size: 18px;
+                padding: 12px 24px;
+                margin: 8px;
+                min-width: 200px;
+            }
+
+            /* Title text */
+            h1 {
+                font-size: 36px !important;
+                margin: 10px 0 !important;
+            }
+
+            h2 {
+                font-size: 24px !important;
+            }
+
+            /* Menu text */
+            .menu p {
+                font-size: 16px;
+                margin: 8px 0;
+            }
+
+            /* Sport selection buttons */
+            .sport-btn {
+                width: 140px;
+                height: 140px;
+                font-size: 14px;
+            }
+
+            .sport-btn .sport-icon {
+                font-size: 50px;
+            }
+
+            /* Mode selection buttons */
+            .mode-btn {
+                min-width: 160px;
+                padding: 15px 20px;
+                font-size: 16px;
+            }
+
+            /* Mute button - slightly smaller on mobile */
+            .mute-btn {
+                width: 45px;
+                height: 45px;
+                font-size: 22px;
+                top: 15px;
+                right: 15px;
+            }
+
+            /* Trophy button - adjust for mobile */
+            .trophy-btn {
+                width: 50px;
+                height: 50px;
+                font-size: 26px;
+                top: 15px;
+                left: 15px;
+            }
+
+            /* Power-up slots on mobile - adjusted for dual buttons */
+            .mobile-powerup-btn {
+                width: 80px;
+                height: 55px;
+            }
+
+            .mobile-powerup-p1-1 {
+                left: 8px;
+                bottom: 130px;
+            }
+
+            .mobile-powerup-p1-2 {
+                left: 8px;
+                bottom: 65px;
+            }
+
+            .mobile-powerup-p2-1 {
+                right: 8px;
+                bottom: 130px;
+            }
+
+            .mobile-powerup-p2-2 {
+                right: 8px;
+                bottom: 65px;
+            }
+
+            .mobile-powerup-btn .powerup-icon {
+                font-size: 22px;
+            }
+
+            .mobile-powerup-btn .powerup-text {
+                font-size: 9px;
+            }
+
+            /* Trophy display */
+            .trophy-display {
+                padding: 15px;
+            }
+
+            .trophy-item {
+                width: 100px;
+                height: 120px;
+                margin: 8px;
+            }
+
+            .trophy-icon {
+                font-size: 40px;
+            }
+
+            .trophy-item h3 {
+                font-size: 14px;
+            }
+
+            .trophy-item p {
+                font-size: 11px;
+            }
+        }
+
+        /* Extra small devices */
+        @media (max-width: 480px) {
+            button {
+                font-size: 16px;
+                padding: 10px 20px;
+                margin: 6px;
+                min-width: 160px;
+            }
+
+            h1 {
+                font-size: 28px !important;
+            }
+
+            h2 {
+                font-size: 20px !important;
+            }
+
+            .sport-btn {
+                width: 120px;
+                height: 120px;
+                font-size: 12px;
+            }
+
+            .sport-btn .sport-icon {
+                font-size: 40px;
+            }
+
+            .mode-btn {
+                min-width: 140px;
+                padding: 12px 16px;
+                font-size: 14px;
+            }
+
+            .mobile-powerup-btn {
+                width: 65px;
+                height: 45px;
+            }
+
+            .mobile-powerup-p1-1 {
+                left: 5px;
+                bottom: 105px;
+            }
+
+            .mobile-powerup-p1-2 {
+                left: 5px;
+                bottom: 55px;
+            }
+
+            .mobile-powerup-p2-1 {
+                right: 5px;
+                bottom: 105px;
+            }
+
+            .mobile-powerup-p2-2 {
+                right: 5px;
+                bottom: 55px;
+            }
+
+            .mobile-powerup-btn .powerup-icon {
+                font-size: 18px;
+            }
+
+            .mobile-powerup-btn .powerup-text {
+                font-size: 8px;
+            }
+
+            .trophy-item {
+                width: 80px;
+                height: 100px;
+                margin: 5px;
+            }
+
+            .trophy-icon {
+                font-size: 32px;
+            }
+        }
     </style>
 </head>
 <body>
@@ -372,6 +682,35 @@
 
         <!-- Mute Button (Always Visible) -->
         <button id="muteButton" class="mute-btn" onclick="AudioManager.toggleMute()">🔊</button>
+
+        <!-- Mobile Touch Controls -->
+        <div id="mobileControls" class="mobile-controls hidden">
+            <!-- P1 Touch Area (Left Side) -->
+            <div id="p1TouchArea" class="touch-area touch-area-left"></div>
+
+            <!-- P2 Touch Area (Right Side) -->
+            <div id="p2TouchArea" class="touch-area touch-area-right"></div>
+
+            <!-- P1 Power-up Buttons (Left Side) -->
+            <button id="p1PowerUpBtn1" class="mobile-powerup-btn mobile-powerup-p1-1 hidden" ontouchstart="event.preventDefault(); activatePowerUpMobile(1, 0);">
+                <div class="powerup-icon">⚡</div>
+                <div class="powerup-text">PWR 1</div>
+            </button>
+            <button id="p1PowerUpBtn2" class="mobile-powerup-btn mobile-powerup-p1-2 hidden" ontouchstart="event.preventDefault(); activatePowerUpMobile(1, 1);">
+                <div class="powerup-icon">⚡</div>
+                <div class="powerup-text">PWR 2</div>
+            </button>
+
+            <!-- P2 Power-up Buttons (Right Side) -->
+            <button id="p2PowerUpBtn1" class="mobile-powerup-btn mobile-powerup-p2-1 hidden" ontouchstart="event.preventDefault(); activatePowerUpMobile(2, 0);">
+                <div class="powerup-icon">⚡</div>
+                <div class="powerup-text">PWR 1</div>
+            </button>
+            <button id="p2PowerUpBtn2" class="mobile-powerup-btn mobile-powerup-p2-2 hidden" ontouchstart="event.preventDefault(); activatePowerUpMobile(2, 1);">
+                <div class="powerup-icon">⚡</div>
+                <div class="powerup-text">PWR 2</div>
+            </button>
+        </div>
 
         <!-- Main Menu -->
         <div id="mainMenu" class="menu">
@@ -1677,6 +2016,9 @@
             document.getElementById('controlsInfo').classList.remove('hidden');
             bgCanvas.style.display = 'none'; // Hide background during gameplay
 
+            // Show mobile controls if on mobile device
+            toggleMobileControls(true);
+
             // Show timing bars if in timing mode
             if (gameState.mode === 'timing') {
                 document.getElementById('p1TimingBar').classList.remove('hidden');
@@ -1709,6 +2051,9 @@
             // Music transition: stop gameplay, start menu music
             AudioManager.stopMusic();
             AudioManager.playMusic('menu');
+
+            // Hide mobile controls
+            toggleMobileControls(false);
 
             // Reset everything
             gameState.running = false;
@@ -1920,6 +2265,159 @@
                 handleP1Timing();
             }
         }, { passive: false });
+
+        // ===== MOBILE CONTROLS =====
+        // Detect if user is on mobile device - cache result for performance
+        let isMobileCached = null;
+        function isMobileDevice() {
+            if (isMobileCached === null) {
+                isMobileCached = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) ||
+                       (window.matchMedia && window.matchMedia("(max-width: 768px)").matches);
+            }
+            return isMobileCached;
+        }
+
+        // Mobile scale factor - zoom out on phones to show more of the field
+        const MOBILE_SCALE = 0.65; // Zoom out to 65% on mobile
+
+        // Get the effective scale for rendering
+        function getMobileScale() {
+            return isMobileDevice() ? MOBILE_SCALE : 1.0;
+        }
+
+        // Setup mobile touch controls
+        function setupMobileControls() {
+            if (!isMobileDevice()) return;
+
+            const p1TouchArea = document.getElementById('p1TouchArea');
+            const p2TouchArea = document.getElementById('p2TouchArea');
+
+            // P1 Touch Area (Left Side)
+            p1TouchArea.addEventListener('touchstart', (e) => {
+                e.preventDefault();
+                if (!gameState.running || gameState.paused) return;
+
+                if (gameState.mode === 'spam') {
+                    handleP1Input();
+                } else if (gameState.mode === 'timing') {
+                    handleP1Timing();
+                }
+            }, { passive: false });
+
+            // P2 Touch Area (Right Side) - only in PvP mode
+            p2TouchArea.addEventListener('touchstart', (e) => {
+                e.preventDefault();
+                if (!gameState.running || gameState.paused || gameState.playerMode !== 'pvp') return;
+
+                if (gameState.mode === 'spam') {
+                    handleP2Input();
+                } else if (gameState.mode === 'timing') {
+                    handleP2Timing();
+                }
+            }, { passive: false });
+        }
+
+        // Activate power-up from mobile button
+        function activatePowerUpMobile(player, index) {
+            if (!gameState.running || gameState.paused) return;
+
+            // Activate the specific power-up at the given index
+            const powerUps = player === 1 ? gameState.p1PowerUps : gameState.p2PowerUps;
+            if (powerUps.length > index && powerUps[index]) {
+                activatePowerUp(player, index);
+            }
+        }
+
+        // Show/hide mobile controls when game starts/ends
+        function toggleMobileControls(show) {
+            if (!isMobileDevice()) return;
+
+            const mobileControls = document.getElementById('mobileControls');
+            const controlsInfo = document.getElementById('controlsInfo');
+
+            if (show) {
+                mobileControls.classList.remove('hidden');
+                // Hide keyboard controls info on mobile
+                if (controlsInfo) {
+                    controlsInfo.style.display = 'none';
+                }
+            } else {
+                mobileControls.classList.add('hidden');
+                if (controlsInfo) {
+                    controlsInfo.style.display = 'block';
+                }
+            }
+        }
+
+        // Update mobile power-up button visibility
+        function updateMobilePowerUpButtons() {
+            if (!isMobileDevice()) return;
+
+            const p1Btn1 = document.getElementById('p1PowerUpBtn1');
+            const p1Btn2 = document.getElementById('p1PowerUpBtn2');
+            const p2Btn1 = document.getElementById('p2PowerUpBtn1');
+            const p2Btn2 = document.getElementById('p2PowerUpBtn2');
+
+            // P1 first power-up button
+            if (gameState.p1PowerUps.length > 0 && gameState.p1PowerUps[0]) {
+                p1Btn1.classList.remove('hidden');
+                const powerUp = gameState.p1PowerUps[0];
+                p1Btn1.querySelector('.powerup-icon').textContent = powerUp.icon;
+                // Show cooldown state
+                if (powerUp.cooldown > 0) {
+                    p1Btn1.style.opacity = '0.5';
+                } else {
+                    p1Btn1.style.opacity = '1';
+                }
+            } else {
+                p1Btn1.classList.add('hidden');
+            }
+
+            // P1 second power-up button
+            if (gameState.p1PowerUps.length > 1 && gameState.p1PowerUps[1]) {
+                p1Btn2.classList.remove('hidden');
+                const powerUp = gameState.p1PowerUps[1];
+                p1Btn2.querySelector('.powerup-icon').textContent = powerUp.icon;
+                if (powerUp.cooldown > 0) {
+                    p1Btn2.style.opacity = '0.5';
+                } else {
+                    p1Btn2.style.opacity = '1';
+                }
+            } else {
+                p1Btn2.classList.add('hidden');
+            }
+
+            // P2 first power-up button (PvP only)
+            if (gameState.playerMode === 'pvp' && gameState.p2PowerUps.length > 0 && gameState.p2PowerUps[0]) {
+                p2Btn1.classList.remove('hidden');
+                const powerUp = gameState.p2PowerUps[0];
+                p2Btn1.querySelector('.powerup-icon').textContent = powerUp.icon;
+                if (powerUp.cooldown > 0) {
+                    p2Btn1.style.opacity = '0.5';
+                } else {
+                    p2Btn1.style.opacity = '1';
+                }
+            } else {
+                p2Btn1.classList.add('hidden');
+            }
+
+            // P2 second power-up button (PvP only)
+            if (gameState.playerMode === 'pvp' && gameState.p2PowerUps.length > 1 && gameState.p2PowerUps[1]) {
+                p2Btn2.classList.remove('hidden');
+                const powerUp = gameState.p2PowerUps[1];
+                p2Btn2.querySelector('.powerup-icon').textContent = powerUp.icon;
+                if (powerUp.cooldown > 0) {
+                    p2Btn2.style.opacity = '0.5';
+                } else {
+                    p2Btn2.style.opacity = '1';
+                }
+            } else {
+                p2Btn2.classList.add('hidden');
+            }
+        }
+
+        // Initialize mobile controls on page load
+        setupMobileControls();
 
         // ===== INPUT HANDLERS =====
         function handleP1Input() {
@@ -2187,6 +2685,9 @@
                     { type: powerUpKeys[2], ...sportPowerUps[powerUpKeys[2]], cooldown: 0 }
                 ];
             }
+
+            // Update mobile power-up buttons
+            updateMobilePowerUpButtons();
         }
 
         function activatePowerUp(player, slotIndex) {
@@ -2246,6 +2747,7 @@
             }
 
             addScreenShake(10);
+            updateMobilePowerUpButtons();
         }
 
         function updatePowerUpCooldowns(deltaTime) {
@@ -3047,6 +3549,15 @@
             // Clear canvas with stadium skin colors
             drawStadiumBackground();
 
+            // Apply mobile zoom-out scaling
+            const scale = getMobileScale();
+            if (scale !== 1.0) {
+                // Scale from center of canvas
+                ctx.translate(canvas.width / 2, canvas.height / 2);
+                ctx.scale(scale, scale);
+                ctx.translate(-canvas.width / 2, -canvas.height / 2);
+            }
+
             // Draw field lines
             drawField();
 
@@ -3056,13 +3567,13 @@
             // Draw shields
             drawShields();
 
-            // Draw particles
+            // Draw particles (reduced on mobile for performance)
             drawParticles();
 
             // Draw ball
             drawBall();
 
-            // Draw power glow in spam mode
+            // Draw power glow in spam mode (simplified on mobile)
             if (gameState.mode === 'spam' && gameState.running) {
                 drawSpamGlow();
             }
@@ -3214,22 +3725,34 @@
             }
         }
 
+        // Frame counter for mobile optimizations
+        let frameCount = 0;
+
         function drawShields() {
             const goalY = canvas.height / 2;
-            const shieldAlpha = 0.3 + Math.sin(Date.now() / 200) * 0.1; // Pulsing effect
+            const isMobile = isMobileDevice();
+
+            // Use frame count for pulsing instead of Date.now() for performance
+            const shieldAlpha = 0.3 + Math.sin(frameCount / 12) * 0.1;
 
             // P1 Shield (left goal)
             if (gameState.p1Shield) {
                 ctx.save();
                 ctx.globalAlpha = shieldAlpha;
 
-                // Shield gradient
-                const gradient = ctx.createRadialGradient(60, goalY, 0, 60, goalY, 150);
-                gradient.addColorStop(0, 'rgba(255, 215, 0, 0.8)');
-                gradient.addColorStop(0.5, 'rgba(255, 215, 0, 0.4)');
-                gradient.addColorStop(1, 'rgba(255, 215, 0, 0)');
-                ctx.fillStyle = gradient;
-                ctx.fillRect(0, goalY - 150, 120, 300);
+                if (isMobile) {
+                    // Simplified mobile shield - solid color instead of gradient
+                    ctx.fillStyle = 'rgba(255, 215, 0, 0.4)';
+                    ctx.fillRect(0, goalY - 150, 120, 300);
+                } else {
+                    // Shield gradient
+                    const gradient = ctx.createRadialGradient(60, goalY, 0, 60, goalY, 150);
+                    gradient.addColorStop(0, 'rgba(255, 215, 0, 0.8)');
+                    gradient.addColorStop(0.5, 'rgba(255, 215, 0, 0.4)');
+                    gradient.addColorStop(1, 'rgba(255, 215, 0, 0)');
+                    ctx.fillStyle = gradient;
+                    ctx.fillRect(0, goalY - 150, 120, 300);
+                }
 
                 // Shield outline
                 ctx.strokeStyle = '#FFD700';
@@ -3246,13 +3769,19 @@
                 ctx.save();
                 ctx.globalAlpha = shieldAlpha;
 
-                // Shield gradient
-                const gradient = ctx.createRadialGradient(canvas.width - 60, goalY, 0, canvas.width - 60, goalY, 150);
-                gradient.addColorStop(0, 'rgba(255, 215, 0, 0.8)');
-                gradient.addColorStop(0.5, 'rgba(255, 215, 0, 0.4)');
-                gradient.addColorStop(1, 'rgba(255, 215, 0, 0)');
-                ctx.fillStyle = gradient;
-                ctx.fillRect(canvas.width - 120, goalY - 150, 120, 300);
+                if (isMobile) {
+                    // Simplified mobile shield - solid color instead of gradient
+                    ctx.fillStyle = 'rgba(255, 215, 0, 0.4)';
+                    ctx.fillRect(canvas.width - 120, goalY - 150, 120, 300);
+                } else {
+                    // Shield gradient
+                    const gradient = ctx.createRadialGradient(canvas.width - 60, goalY, 0, canvas.width - 60, goalY, 150);
+                    gradient.addColorStop(0, 'rgba(255, 215, 0, 0.8)');
+                    gradient.addColorStop(0.5, 'rgba(255, 215, 0, 0.4)');
+                    gradient.addColorStop(1, 'rgba(255, 215, 0, 0)');
+                    ctx.fillStyle = gradient;
+                    ctx.fillRect(canvas.width - 120, goalY - 150, 120, 300);
+                }
 
                 // Shield outline
                 ctx.strokeStyle = '#FFD700';
@@ -3649,17 +4178,26 @@
         }
 
         function drawParticles() {
-            gameState.particles.forEach(p => {
+            const isMobile = isMobileDevice();
+
+            // On mobile, limit particle count for performance
+            const particlesToDraw = isMobile ? gameState.particles.slice(0, 30) : gameState.particles;
+
+            particlesToDraw.forEach(p => {
                 if (p.text) {
                     // Text particle
                     ctx.save();
                     ctx.globalAlpha = p.life;
                     ctx.font = `bold ${p.size}px Arial`;
                     ctx.fillStyle = p.color;
-                    ctx.strokeStyle = '#000';
-                    ctx.lineWidth = 3;
                     ctx.textAlign = 'center';
-                    ctx.strokeText(p.text, p.x, p.y);
+
+                    if (!isMobile) {
+                        // Skip stroke text on mobile for performance
+                        ctx.strokeStyle = '#000';
+                        ctx.lineWidth = 3;
+                        ctx.strokeText(p.text, p.x, p.y);
+                    }
                     ctx.fillText(p.text, p.x, p.y);
                     ctx.restore();
                 } else {
@@ -3668,7 +4206,8 @@
                     // Use explicit alpha if provided (for trails), otherwise use life
                     ctx.globalAlpha = (p.alpha !== undefined ? p.alpha : 1) * p.life;
 
-                    if (p.glow) {
+                    // Skip glow effect on mobile for performance
+                    if (p.glow && !isMobile) {
                         const glowGradient = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.size * 2);
                         glowGradient.addColorStop(0, p.color);
                         glowGradient.addColorStop(1, 'rgba(255,255,255,0)');
@@ -3688,17 +4227,28 @@
         }
 
         function drawSpamGlow() {
+            const isMobile = isMobileDevice();
+
             // P1 glow
             if (gameState.p1Force > 0.5) {
                 ctx.save();
                 ctx.globalAlpha = Math.min(gameState.p1Force / 3, 0.6);
-                const glowGradient = ctx.createRadialGradient(100, canvas.height - 100, 0, 100, canvas.height - 100, 100);
-                glowGradient.addColorStop(0, '#4ECDC4');
-                glowGradient.addColorStop(1, 'rgba(78, 205, 196, 0)');
-                ctx.fillStyle = glowGradient;
-                ctx.beginPath();
-                ctx.arc(100, canvas.height - 100, 100 + gameState.p1Force * 20, 0, Math.PI * 2);
-                ctx.fill();
+
+                if (isMobile) {
+                    // Simplified glow on mobile - solid circle
+                    ctx.fillStyle = 'rgba(78, 205, 196, 0.4)';
+                    ctx.beginPath();
+                    ctx.arc(100, canvas.height - 100, 80 + gameState.p1Force * 10, 0, Math.PI * 2);
+                    ctx.fill();
+                } else {
+                    const glowGradient = ctx.createRadialGradient(100, canvas.height - 100, 0, 100, canvas.height - 100, 100);
+                    glowGradient.addColorStop(0, '#4ECDC4');
+                    glowGradient.addColorStop(1, 'rgba(78, 205, 196, 0)');
+                    ctx.fillStyle = glowGradient;
+                    ctx.beginPath();
+                    ctx.arc(100, canvas.height - 100, 100 + gameState.p1Force * 20, 0, Math.PI * 2);
+                    ctx.fill();
+                }
                 ctx.restore();
             }
 
@@ -3706,13 +4256,22 @@
             if (gameState.p2Force > 0.5) {
                 ctx.save();
                 ctx.globalAlpha = Math.min(gameState.p2Force / 3, 0.6);
-                const glowGradient = ctx.createRadialGradient(canvas.width - 100, canvas.height - 100, 0, canvas.width - 100, canvas.height - 100, 100);
-                glowGradient.addColorStop(0, '#FF6B6B');
-                glowGradient.addColorStop(1, 'rgba(255, 107, 107, 0)');
-                ctx.fillStyle = glowGradient;
-                ctx.beginPath();
-                ctx.arc(canvas.width - 100, canvas.height - 100, 100 + gameState.p2Force * 20, 0, Math.PI * 2);
-                ctx.fill();
+
+                if (isMobile) {
+                    // Simplified glow on mobile - solid circle
+                    ctx.fillStyle = 'rgba(255, 107, 107, 0.4)';
+                    ctx.beginPath();
+                    ctx.arc(canvas.width - 100, canvas.height - 100, 80 + gameState.p2Force * 10, 0, Math.PI * 2);
+                    ctx.fill();
+                } else {
+                    const glowGradient = ctx.createRadialGradient(canvas.width - 100, canvas.height - 100, 0, canvas.width - 100, canvas.height - 100, 100);
+                    glowGradient.addColorStop(0, '#FF6B6B');
+                    glowGradient.addColorStop(1, 'rgba(255, 107, 107, 0)');
+                    ctx.fillStyle = glowGradient;
+                    ctx.beginPath();
+                    ctx.arc(canvas.width - 100, canvas.height - 100, 100 + gameState.p2Force * 20, 0, Math.PI * 2);
+                    ctx.fill();
+                }
                 ctx.restore();
             }
         }
@@ -3724,6 +4283,9 @@
 
                 const deltaTime = (currentTime - gameState.lastTime) / 1000;
                 gameState.lastTime = currentTime;
+
+                // Increment frame counter for mobile optimizations
+                frameCount++;
 
                 // Update
                 updateBot(deltaTime);
